@@ -4,7 +4,18 @@ from pathlib import Path
 
 import pytest
 
-from mitipatro import BSDate, FIRST_YEAR, LAST_YEAR, OutOfRange, days_in_month, month_dates, national_days, nepali_digits, to_ad, to_bs
+from mitipatro import (
+    FIRST_YEAR,
+    LAST_YEAR,
+    BSDate,
+    OutOfRange,
+    days_in_month,
+    month_dates,
+    national_days,
+    nepali_digits,
+    to_ad,
+    to_bs,
+)
 from mitipatro.core import EPOCH_AD, LAST_AD, MONTH_DAYS
 
 CASES = json.loads((Path(__file__).parents[1] / "testdata" / "cases.json").read_text("utf-8"))
@@ -30,7 +41,8 @@ def test_days_follow_each_other():
     prev = BSDate(FIRST_YEAR, 1, 1)
     for _ in range(800):
         nxt = prev + 1
-        assert nxt - prev == 1 and nxt > prev
+        assert nxt - prev == 1
+        assert nxt > prev
         prev = nxt
 
 
@@ -49,9 +61,18 @@ def test_range_is_enforced():
     assert to_bs(LAST_AD) == BSDate(2090, 12, days_in_month(2090, 12))
 
 
-@pytest.mark.parametrize("bad", ["2083-13-01", "2083-09-31", "2083-00-10", "hello", "2083/9"])
-def test_bad_dates(bad):
-    with pytest.raises(ValueError):
+@pytest.mark.parametrize(
+    ("bad", "why"),
+    [
+        ("2083-13-01", "month must be 1-12"),
+        ("2083-09-31", "Poush 2083 has 30 days"),
+        ("2083-00-10", "month must be 1-12"),
+        ("hello", "want a BS date"),
+        ("2083/9", "want a BS date"),
+    ],
+)
+def test_bad_dates(bad, why):
+    with pytest.raises(ValueError, match=why):
         BSDate.parse(bad)
 
 
@@ -71,7 +92,8 @@ def test_today_is_in_nepal_time():
 
 def test_month_dates():
     days = month_dates(2083, 9)
-    assert len(days) == 30 and days[0].to_ad() == dt.date(2026, 12, 16)
+    assert len(days) == 30
+    assert days[0].to_ad() == dt.date(2026, 12, 16)
 
 
 def test_national_days():

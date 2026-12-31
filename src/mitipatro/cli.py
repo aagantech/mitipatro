@@ -5,8 +5,9 @@ from __future__ import annotations
 import argparse
 import sys
 
-from . import BSDate, MONTHS, MONTHS_NE, days_in_month, nepali_digits, national_days, to_bs
+from . import MONTHS, MONTHS_NE, BSDate, days_in_month, national_days, nepali_digits, to_bs
 from .core import OutOfRange
+from .days import NationalDay
 
 
 def _show(d: BSDate, nepali: bool) -> str:
@@ -22,7 +23,11 @@ def calendar(year: int, month: int, nepali: bool = False, today: BSDate | None =
     end = BSDate(year, month, days_in_month(year, month))
     a, z = first.to_ad(), end.to_ad()
     ad = f"{a:%b} - {z:%b %Y}" if a.year == z.year else f"{a:%b %Y} - {z:%b %Y}"
-    names = ("आइत", "सोम", "मंगल", "बुध", "बिही", "शुक्र", "शनि") if nepali else ("Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat")
+    names = (
+        ("आइत", "सोम", "मंगल", "बुध", "बिही", "शुक्र", "शनि")
+        if nepali
+        else ("Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat")
+    )
     head = "".join(n.rjust(5) for n in names)
     rows, cells = [f"{title}  ({ad})".center(34).rstrip(), head], ["     "] * first.weekday
     for day in range(1, days_in_month(year, month) + 1):
@@ -35,12 +40,15 @@ def calendar(year: int, month: int, nepali: bool = False, today: BSDate | None =
             cells = []
     if cells:
         rows.append("".join(cells).rstrip())
-    days = [f"  *{nepali_digits(n.day) if nepali else n.day}  {n.name_ne if nepali else n.name}" for n in _month_days(year, month)]
-    return "\n".join(rows + ([""] + days if days else []))
+    days = [
+        f"  *{nepali_digits(n.day) if nepali else n.day}  {n.name_ne if nepali else n.name}"
+        for n in _month_days(year, month)
+    ]
+    return "\n".join(rows + (["", *days] if days else []))
 
 
-def _month_days(year: int, month: int):
-    seen = []
+def _month_days(year: int, month: int) -> list[NationalDay]:
+    seen: list[NationalDay] = []
     for day in range(1, days_in_month(year, month) + 1):
         seen += national_days(BSDate(year, month, day))
     return seen

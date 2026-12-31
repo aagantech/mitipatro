@@ -1,50 +1,50 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Mukta } from "next/font/google";
-import { Toaster } from "@/components/ui/sonner";
+import { IBM_Plex_Mono, IBM_Plex_Sans, IBM_Plex_Sans_Devanagari } from "next/font/google";
+import { SiteFooter } from "@/components/site-footer";
+import { SiteHeader } from "@/components/site-header";
 import "./globals.css";
 
-const geistSans = Geist({ variable: "--font-sans", subsets: ["latin"] });
-const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
-const mukta = Mukta({ variable: "--font-mukta", subsets: ["devanagari", "latin"], weight: ["400", "500", "600", "700"] });
-
-const title = "mitipatro — Nepali date converter, calendar and free API";
-const description =
-  "Convert dates between Bikram Sambat (BS) and AD, see today's Nepali date and the Nepali calendar, and use a free Nepali calendar API with no key or limits.";
+const sans = IBM_Plex_Sans({ variable: "--font-plex-sans", subsets: ["latin"], weight: ["400", "500", "600"] });
+const devanagari = IBM_Plex_Sans_Devanagari({
+  variable: "--font-plex-devanagari",
+  subsets: ["devanagari"],
+  weight: ["400", "500", "600"],
+});
+const mono = IBM_Plex_Mono({ variable: "--font-plex-mono", subsets: ["latin"], weight: ["400", "500"] });
 
 export const metadata: Metadata = {
-  title,
-  description,
+  title: { default: "mitipatro: Nepali date converter, calendar and free API", template: "%s | mitipatro" },
+  description:
+    "Convert dates between Bikram Sambat (BS) and AD, see the Nepali calendar with holidays and tithis, today's panchang and muhurta, and use a free JSON API.",
   applicationName: "mitipatro",
-  keywords: [
-    "nepali date converter",
-    "bs to ad",
-    "ad to bs",
-    "nepali calendar",
-    "nepali patro",
-    "aajako miti",
-    "bikram sambat",
-    "nepali calendar api",
-    "nepali date api",
-    "2083",
-  ],
-  openGraph: { title, description, type: "website" },
+  keywords: ["nepali date converter", "bs to ad", "ad to bs", "nepali calendar", "panchang", "nepali calendar api"],
+  openGraph: { type: "website", siteName: "mitipatro" },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fbfaf8" },
-    { media: "(prefers-color-scheme: dark)", color: "#151211" },
+    { media: "(prefers-color-scheme: light)", color: "#f5f7f6" },
+    { media: "(prefers-color-scheme: dark)", color: "#141817" },
   ],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${mukta.variable} antialiased`}>
-      <body className="min-h-dvh">
-        {children}
-        <Toaster position="top-center" richColors closeButton />
+    <html lang="en" className={`${sans.variable} ${devanagari.variable} ${mono.variable} antialiased`}>
+      <body className="flex min-h-dvh flex-col font-sans">
+        <a
+          href="#content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-surface focus:px-3 focus:py-2"
+        >
+          Skip to content
+        </a>
+        <SiteHeader />
+        <main id="content" className="mx-auto w-full max-w-6xl flex-1 px-4 sm:px-6">
+          {children}
+        </main>
+        <SiteFooter />
       </body>
     </html>
   );

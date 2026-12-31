@@ -13,6 +13,7 @@ import datetime as dt
 import json
 import sys
 from pathlib import Path
+from typing import Any
 
 from . import __version__
 from .core import (
@@ -31,10 +32,13 @@ from .core import (
 )
 from .days import NATIONAL_DAYS, national_days
 
+# A JSON object as written to the API files.
+JSON = dict[str, Any]
+
 BASE = "https://aagantech.github.io/mitipatro/api/v1"
 
 
-def day(d: BSDate) -> dict:
+def day(d: BSDate) -> JSON:
     """Everything about one date, the same whichever calendar you asked in."""
     ad = d.to_ad()
     return {
@@ -55,17 +59,24 @@ def day(d: BSDate) -> dict:
     }
 
 
-def _short(d: BSDate) -> dict:
+def _short(d: BSDate) -> JSON:
     """A date inside a month listing: enough to draw a calendar cell."""
     ad = d.to_ad()
-    out = {"bs": d.isoformat(), "ad": ad.isoformat(), "day": d.day, "day_ne": nepali_digits(d.day), "ad_day": ad.day, "weekday": d.weekday}
+    out = {
+        "bs": d.isoformat(),
+        "ad": ad.isoformat(),
+        "day": d.day,
+        "day_ne": nepali_digits(d.day),
+        "ad_day": ad.day,
+        "weekday": d.weekday,
+    }
     names = [n.name for n in national_days(d)]
     if names:
         out["national_days"] = names
     return out
 
 
-def bs_month(year: int, month: int) -> dict:
+def bs_month(year: int, month: int) -> JSON:
     days = [BSDate(year, month, n) for n in range(1, days_in_month(year, month) + 1)]
     return {
         "year": year,
@@ -80,7 +91,7 @@ def bs_month(year: int, month: int) -> dict:
     }
 
 
-def ad_month(year: int, month: int) -> dict:
+def ad_month(year: int, month: int) -> JSON:
     first = dt.date(year, month, 1)
     nxt = dt.date(year + month // 12, month % 12 + 1, 1)
     days = []
@@ -91,7 +102,7 @@ def ad_month(year: int, month: int) -> dict:
     return {"year": year, "month": month, "month_name": f"{first:%B}", "days": days}
 
 
-def bs_year(year: int) -> dict:
+def bs_year(year: int) -> JSON:
     return {
         "year": year,
         "year_ne": nepali_digits(year),
@@ -115,12 +126,15 @@ def bs_year(year: int) -> dict:
     }
 
 
-def index() -> dict:
+def index() -> JSON:
     return {
         "name": "mitipatro",
         "about": "Free Nepali (Bikram Sambat) calendar API. Static JSON: no key, no limits, CORS open.",
         "version": __version__,
-        "range": {"bs": [f"{FIRST_YEAR}-01-01", BSDate(LAST_YEAR, 12, days_in_month(LAST_YEAR, 12)).isoformat()], "ad": [EPOCH_AD.isoformat(), LAST_AD.isoformat()]},
+        "range": {
+            "bs": [f"{FIRST_YEAR}-01-01", BSDate(LAST_YEAR, 12, days_in_month(LAST_YEAR, 12)).isoformat()],
+            "ad": [EPOCH_AD.isoformat(), LAST_AD.isoformat()],
+        },
         "endpoints": {
             "today": f"{BASE}/today.json",
             "convert_ad_to_bs": f"{BASE}/ad/2026-12-31.json",
@@ -138,7 +152,7 @@ def build(out: Path, today: dt.date | None = None) -> int:
     """Write every file under out; returns how many."""
     files = 0
 
-    def write(rel: str, data: dict) -> None:
+    def write(rel: str, data: JSON) -> None:
         nonlocal files
         p = out / rel
         p.parent.mkdir(parents=True, exist_ok=True)
@@ -146,11 +160,14 @@ def build(out: Path, today: dt.date | None = None) -> int:
         files += 1
 
     write("index.json", index())
-    write("calendar.json", {
-        "epoch": {"bs": f"{FIRST_YEAR}-01-01", "ad": EPOCH_AD.isoformat()},
-        "months": {"names": MONTHS, "names_ne": MONTHS_NE},
-        "years": {str(y): MONTH_DAYS[y] for y in sorted(MONTH_DAYS)},
-    })
+    write(
+        "calendar.json",
+        {
+            "epoch": {"bs": f"{FIRST_YEAR}-01-01", "ad": EPOCH_AD.isoformat()},
+            "months": {"names": MONTHS, "names_ne": MONTHS_NE},
+            "years": {str(y): MONTH_DAYS[y] for y in sorted(MONTH_DAYS)},
+        },
+    )
     nepal = dt.timezone(dt.timedelta(hours=5, minutes=45))
     t = BSDate.from_ad(today or dt.datetime.now(nepal).date())
     write("today.json", {**day(t), "updated": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")})

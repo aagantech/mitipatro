@@ -10,10 +10,12 @@ from __future__ import annotations
 import datetime as _dt
 import json
 import re
+from bisect import bisect_right
 from dataclasses import dataclass
 from functools import total_ordering
 from importlib import resources
 from itertools import accumulate
+from typing import overload
 
 _data = json.loads(resources.files(__package__).joinpath("calendar.json").read_text("utf-8"))
 
@@ -22,7 +24,20 @@ FIRST_YEAR = min(MONTH_DAYS)
 LAST_YEAR = max(MONTH_DAYS)
 EPOCH_AD = _dt.date.fromisoformat(_data["epoch"]["ad"])  # BS FIRST_YEAR-01-01
 
-MONTHS = ("Baisakh", "Jestha", "Asar", "Shrawan", "Bhadra", "Asoj", "Kartik", "Mangsir", "Poush", "Magh", "Falgun", "Chaitra")
+MONTHS = (
+    "Baisakh",
+    "Jestha",
+    "Asar",
+    "Shrawan",
+    "Bhadra",
+    "Asoj",
+    "Kartik",
+    "Mangsir",
+    "Poush",
+    "Magh",
+    "Falgun",
+    "Chaitra",
+)
 MONTHS_NE = ("बैशाख", "जेठ", "असार", "साउन", "भदौ", "असोज", "कात्तिक", "मंसिर", "पुस", "माघ", "फागुन", "चैत")
 WEEKDAYS = ("Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday")
 WEEKDAYS_NE = ("आइतबार", "सोमबार", "मंगलबार", "बुधबार", "बिहीबार", "शुक्रबार", "शनिबार")
@@ -30,9 +45,11 @@ WEEKDAYS_NE = ("आइतबार", "सोमबार", "मंगलबा�
 _DIGITS_NE = str.maketrans("0123456789", "०१२३४५६७८९")
 _DIGITS_EN = str.maketrans("०१२३४५६७८९", "0123456789")
 
-# Days from the epoch to the first day of each year, and of each month in it.
-_year_start = dict(zip(sorted(MONTH_DAYS), accumulate((sum(MONTH_DAYS[y]) for y in sorted(MONTH_DAYS)), initial=0)))
-LAST_AD = EPOCH_AD + _dt.timedelta(days=_year_start[LAST_YEAR] + sum(MONTH_DAYS[LAST_YEAR]) - 1)
+# Day offsets from the epoch: where each year starts, and each month within it.
+_YEARS = sorted(MONTH_DAYS)
+_YEAR_OFFSETS = list(accumulate((sum(MONTH_DAYS[y]) for y in _YEARS), initial=0))
+_MONTH_OFFSETS = {y: list(accumulate(MONTH_DAYS[y], initial=0)) for y in _YEARS}
+LAST_AD = EPOCH_AD + _dt.timedelta(days=_YEAR_OFFSETS[-1] - 1)
 
 
 class OutOfRange(ValueError):
@@ -79,22 +96,16 @@ class BSDate:
             d = d.date()
         if not EPOCH_AD <= d <= LAST_AD:
             raise OutOfRange(f"{d} is outside the supported range {EPOCH_AD} to {LAST_AD}")
-        n = (d - EPOCH_AD).days
-        year = FIRST_YEAR
-        while n >= sum(MONTH_DAYS[year]):
-            n -= sum(MONTH_DAYS[year])
-            year += 1
-        month = 1
-        for length in MONTH_DAYS[year]:
-            if n < length:
-                break
-            n -= length
-            month += 1
-        return cls(year, month, n + 1)
+        offset = (d - EPOCH_AD).days
+        y = bisect_right(_YEAR_OFFSETS, offset) - 1
+        offset -= _YEAR_OFFSETS[y]
+        year = _YEARS[y]
+        month = bisect_right(_MONTH_OFFSETS[year], offset)
+        return cls(year, month, offset - _MONTH_OFFSETS[year][month - 1] + 1)
 
     def to_ad(self) -> _dt.date:
-        n = _year_start[self.year] + sum(MONTH_DAYS[self.year][: self.month - 1]) + self.day - 1
-        return EPOCH_AD + _dt.timedelta(days=n)
+        offset = _YEAR_OFFSETS[self.year - FIRST_YEAR] + _MONTH_OFFSETS[self.year][self.month - 1] + self.day - 1
+        return EPOCH_AD + _dt.timedelta(days=offset)
 
     @classmethod
     def today(cls, tz: _dt.tzinfo | None = None) -> BSDate:
@@ -119,7 +130,11 @@ class BSDate:
             return NotImplemented
         return BSDate.from_ad(self.to_ad() + _dt.timedelta(days=days))
 
-    def __sub__(self, other):
+    @overload
+    def __sub__(self, other: BSDate) -> int: ...
+    @overload
+    def __sub__(self, other: int | _dt.timedelta) -> BSDate: ...
+    def __sub__(self, other: BSDate | int | _dt.timedelta) -> int | BSDate:
         if isinstance(other, BSDate):
             return (self.to_ad() - other.to_ad()).days
         if isinstance(other, (int, _dt.timedelta)):

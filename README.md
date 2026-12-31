@@ -2,11 +2,14 @@
 
 **मिति पात्रो**: Nepali (Bikram Sambat) dates for people and for code.
 
-- **Website:** [aagantech.github.io/mitipatro](https://aagantech.github.io/mitipatro/). Today's Nepali date, a BS ↔ AD converter and the month calendar. Works on phones.
+- **Website:** [aagantech.github.io/mitipatro](https://aagantech.github.io/mitipatro/). Works on phones.
+  - [Converter](https://aagantech.github.io/mitipatro/): edit either date, or drag a slide rule that lines up the two calendars day by day.
+  - [Calendar](https://aagantech.github.io/mitipatro/calendar/): every BS month from 2000 to 2090, with public holidays in red and the tithi of each day.
+  - [Panchang](https://aagantech.github.io/mitipatro/panchang/): tithi, nakshatra, yoga and karana with end times, sunrise and sunset, Rahu Kaal and other muhurtas for Kathmandu.
 - **Free API:** plain JSON with no key, no sign-up and no rate limit. CORS is open, so you can call it from any site or app.
 - **Python library and CLI:** `to_bs("2026-12-31")`, `mitipatro cal`.
 
-![mitipatro: today's date in Nepali, the converter and the Poush 2083 calendar, on desktop and phone](docs/mitipatro.jpg)
+![mitipatro: the Poush 2083 calendar with holidays and tithis on desktop, and the panchang on a phone](docs/mitipatro.jpg)
 
 ## Free API
 
@@ -94,7 +97,11 @@ National days that fall on a fixed BS date are marked, from the year each was fi
 - Martyrs' Day
 - Prajatantra Diwas
 
-Festivals that follow the moon (Dashain, Tihar, Holi…) move every year and aren't included yet.
+Festivals that follow the moon (Dashain, Tihar, Holi…) aren't marked yet: their dates depend on leap-month rules set each year, and a wrong holiday is worse than a missing one. The calendar shows each day's tithi instead.
+
+### The panchang
+
+The website calculates the panchang in the browser with [Astronomy Engine](https://github.com/cosinekitty/astronomy), using the Lahiri ayanamsa and sunrise in Kathmandu. Tests check the tithi on the days Nepal observed Ghatasthapana, Vijaya Dashami, Laxmi Puja and Buddha Jayanti, and that Purnima ends within three minutes of the astronomical full moon. Saait for weddings and other ceremonies are chosen by astrologers, so they aren't listed.
 
 If you find a wrong date, please [open an issue](https://github.com/aagantech/mitipatro/issues) with a source.
 
