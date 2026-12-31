@@ -18,7 +18,7 @@ export function TodayButton() {
       onClick={() => selectDay(today)}
       className={cn(
         "rounded-md border px-3 py-1.5 text-sm whitespace-nowrap tabular-nums transition-colors",
-        showingToday ? "border-rule text-ink-muted" : "border-primary text-primary hover:bg-primary-soft",
+        showingToday ? "border-rule text-ink-muted" : "border-ink text-ink hover:bg-primary-soft",
       )}
     >
       {showingToday ? "Today is " : "Back to "}

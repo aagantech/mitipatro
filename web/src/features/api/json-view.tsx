@@ -43,7 +43,7 @@ function highlight(json: string) {
       );
     } else if (string) {
       out.push(
-        <span key={match.index} className="text-primary">
+        <span key={match.index} className="text-brand">
           {string}
         </span>,
       );

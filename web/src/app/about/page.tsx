@@ -65,7 +65,7 @@ export default function Page() {
               The panchang is calculated in your browser with{" "}
               <a
                 href="https://github.com/cosinekitty/astronomy"
-                className="text-ink underline underline-offset-4 hover:text-primary"
+                className="text-ink underline underline-offset-4 hover:text-brand"
               >
                 Astronomy Engine
               </a>
@@ -98,11 +98,11 @@ export default function Page() {
             Found something wrong?
           </h2>
           <p className="mt-3 text-ink-muted">
-            <a href={`${REPO}/issues`} className="text-ink underline underline-offset-4 hover:text-primary">
+            <a href={`${REPO}/issues`} className="text-ink underline underline-offset-4 hover:text-brand">
               Open an issue
             </a>{" "}
             with the date and your source. The table, the code and the tests are all{" "}
-            <a href={REPO} className="text-ink underline underline-offset-4 hover:text-primary">
+            <a href={REPO} className="text-ink underline underline-offset-4 hover:text-brand">
               on GitHub
             </a>
             .

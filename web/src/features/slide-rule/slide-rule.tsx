@@ -286,7 +286,7 @@ export function SlideRule({ day, today, script }: Props) {
             );
           })}
 
-          <div className="absolute inset-x-0 top-0 bg-primary-soft" style={{ height: MIDDLE.top }} />
+          <div className="absolute inset-x-0 top-0 bg-marigold-soft/60" style={{ height: MIDDLE.top }} />
           <div className="absolute inset-x-0 border-t border-rule" style={{ top: MIDDLE.top }} />
           <div className="absolute inset-x-0 border-t border-rule" style={{ top: MIDDLE.bottom }} />
         </div>
@@ -308,13 +308,10 @@ export function SlideRule({ day, today, script }: Props) {
         </div>
 
         {/* The cursor: a hairline through both scales and a glass over the selected day. */}
+        <div aria-hidden className="pointer-events-none absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-brand" />
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-primary/70"
-        />
-        <div
-          aria-hidden
-          className="pointer-events-none absolute left-1/2 -translate-x-1/2 rounded-md border border-primary bg-primary-soft"
+          className="pointer-events-none absolute left-1/2 -translate-x-1/2 rounded-md border border-brand bg-holiday-soft"
           style={{ top: BS_NUMERALS - 17, height: AD_NUMERALS - BS_NUMERALS + 34, width: dayWidth + 6 }}
         />
 
@@ -357,7 +354,7 @@ function Numeral({ x, y, selected, today, large, faint, holiday, children }: Num
         "absolute -translate-x-1/2 -translate-y-1/2 leading-none tabular-nums",
         large ? "text-lg" : faint ? "text-[0.6875rem] text-ink-faint" : "text-[0.9375rem] text-ink-muted",
         holiday && "text-holiday",
-        selected && "font-semibold text-primary",
+        selected && "font-semibold text-ink",
         today && "underline decoration-2 underline-offset-4",
       )}
       style={{ left: x, top: y }}

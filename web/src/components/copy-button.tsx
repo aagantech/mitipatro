@@ -35,7 +35,7 @@ export function CopyButton({ text, label, children, className }: Props) {
         className,
       )}
     >
-      <Icon className={cn("size-4 shrink-0", copied && "text-primary")} aria-hidden />
+      <Icon className={cn("size-4 shrink-0", copied && "text-marigold-ink")} aria-hidden />
       {children}
       <span role="status" className="sr-only">
         {copied ? "Copied" : ""}

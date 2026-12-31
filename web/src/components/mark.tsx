@@ -14,10 +14,10 @@ export function Mark({ className }: { className?: string }) {
           <circle cx="22.6" cy="15" r="6" fill="#000" />
         </mask>
       </defs>
-      <rect y="3" width="32" height="29" rx="8" fill="#3d4ee6" />
-      <rect x="8.5" y="0.5" width="3.4" height="7" rx="1.7" fill="#2a37b8" />
-      <rect x="20.1" y="0.5" width="3.4" height="7" rx="1.7" fill="#2a37b8" />
-      <circle cx="13" cy="19.5" r="6.6" fill="#ffb53d" />
+      <rect y="3" width="32" height="29" rx="8" fill="#b3122f" />
+      <rect x="8.5" y="0.5" width="3.4" height="7" rx="1.7" fill="#6e0a1d" />
+      <rect x="20.1" y="0.5" width="3.4" height="7" rx="1.7" fill="#6e0a1d" />
+      <circle cx="13" cy="19.5" r="6.6" fill="#f2b632" />
       <circle cx="19.2" cy="17.6" r="6.8" fill="#fff" mask={`url(#${mask})`} />
     </svg>
   );

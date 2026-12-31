@@ -78,7 +78,7 @@ export function Converter({ day }: { day: DayNumber }) {
         </Part>
       </DateGroup>
 
-      <span aria-hidden className="hidden pt-9 text-3xl font-light text-primary md:block">
+      <span aria-hidden className="hidden pt-9 text-3xl font-light text-ink-faint md:block">
         =
       </span>
 
