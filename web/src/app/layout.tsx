@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Mono, IBM_Plex_Sans, IBM_Plex_Sans_Devanagari } from "next/font/google";
+import { Eczar, IBM_Plex_Mono, IBM_Plex_Sans, IBM_Plex_Sans_Devanagari } from "next/font/google";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import "./globals.css";
@@ -10,6 +10,8 @@ const devanagari = IBM_Plex_Sans_Devanagari({
   subsets: ["devanagari"],
   weight: ["400", "500", "600"],
 });
+// Numerals and headings: a Devanagari face with printed, slightly calligraphic strokes.
+const display = Eczar({ variable: "--font-eczar", subsets: ["latin", "devanagari"], weight: ["500", "600"] });
 const mono = IBM_Plex_Mono({ variable: "--font-plex-mono", subsets: ["latin"], weight: ["400", "500"] });
 
 export const metadata: Metadata = {
@@ -25,14 +27,17 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f5f7f6" },
-    { media: "(prefers-color-scheme: dark)", color: "#141817" },
+    { media: "(prefers-color-scheme: light)", color: "#f2f1ee" },
+    { media: "(prefers-color-scheme: dark)", color: "#161214" },
   ],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${sans.variable} ${devanagari.variable} ${mono.variable} antialiased`}>
+    <html
+      lang="en"
+      className={`${sans.variable} ${devanagari.variable} ${display.variable} ${mono.variable} antialiased`}
+    >
       <body className="flex min-h-dvh flex-col font-sans">
         <a
           href="#content"

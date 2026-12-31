@@ -35,7 +35,7 @@ export function SiteHeader() {
               aria-current={current(s.href) ? "page" : undefined}
               className={cn(
                 "flex items-center border-b-2 pt-0.5 transition-colors",
-                current(s.href) ? "border-primary text-ink" : "border-transparent text-ink-muted hover:text-ink",
+                current(s.href) ? "border-brand text-ink" : "border-transparent text-ink-muted hover:text-ink",
               )}
             >
               {s.label}

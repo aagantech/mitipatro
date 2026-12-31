@@ -4,12 +4,13 @@
 @custom-variant dark (@media (prefers-color-scheme: dark));
 
 /*
- * Colours from a Nepali festival day: indigo for what you've picked,
- * vermilion for holidays, marigold (sayapatri) for today and the moon's
- * days, on clean neutral paper. Colours are named for what they do.
+ * Colours from a printed patro and a Dhaka topi: ink for what you've picked,
+ * crimson for holidays and the brand, marigold (sayapatri) for today and the
+ * moon's days, on plain stone paper. Colours are named for what they do.
  */
 @theme inline {
   --font-sans: var(--font-plex-sans), var(--font-plex-devanagari), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-eczar), var(--font-plex-devanagari), ui-serif, serif;
   --font-mono: var(--font-plex-mono), ui-monospace, monospace;
 
   --color-paper: var(--paper);
@@ -20,10 +21,11 @@
   --color-rule: var(--rule);
   --color-rule-strong: var(--rule-strong);
   --color-primary: var(--primary);
-  --color-primary-strong: var(--primary-strong);
   --color-primary-ink: var(--primary-ink);
   --color-primary-soft: var(--primary-soft);
+  --color-brand: var(--brand);
   --color-marigold: var(--marigold);
+  --color-marigold-ink: var(--marigold-ink);
   --color-marigold-soft: var(--marigold-soft);
   --color-holiday: var(--holiday);
   --color-holiday-soft: var(--holiday-soft);
@@ -32,44 +34,56 @@
 
 :root {
   color-scheme: light;
-  --paper: #f7f7fb;
+  --paper: #f2f1ee;
   --surface: #ffffff;
-  --ink: #161827;
-  --ink-muted: #585d72;
-  --ink-faint: #9095a8;
-  --rule: #e4e5ee;
-  --rule-strong: #c3c6d4;
-  --primary: #3d4ee6;
-  --primary-strong: #2a37b8;
+  --ink: #1d1a1c;
+  --ink-muted: #5e585b;
+  --ink-faint: #a39c9e;
+  --rule: #e5e1df;
+  --rule-strong: #cbc5c3;
+  --primary: #1d1a1c;
   --primary-ink: #ffffff;
-  --primary-soft: rgb(61 78 230 / 0.08);
-  --marigold: #e8930c;
-  --marigold-soft: rgb(232 147 12 / 0.14);
-  --holiday: #dc2f3c;
-  --holiday-soft: rgb(220 47 60 / 0.08);
-  --weekend: rgb(220 47 60 / 0.035);
+  --primary-soft: rgb(29 26 28 / 0.06);
+  --brand: #b3122f;
+  --marigold: #e3a20b;
+  --marigold-ink: #8f5d00;
+  --marigold-soft: rgb(227 162 11 / 0.16);
+  --holiday: #c8102e;
+  --holiday-soft: rgb(200 16 46 / 0.07);
+  --weekend: rgb(200 16 46 / 0.03);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
-    --paper: #0e1019;
-    --surface: #161927;
-    --ink: #eceef8;
-    --ink-muted: #a2a7bd;
-    --ink-faint: #676c84;
-    --rule: #262a3c;
-    --rule-strong: #3d4259;
-    --primary: #8b98ff;
-    --primary-strong: #4a58e8;
-    --primary-ink: #0e1019;
-    --primary-soft: rgb(139 152 255 / 0.13);
-    --marigold: #ffb53d;
-    --marigold-soft: rgb(255 181 61 / 0.15);
-    --holiday: #ff6b74;
-    --holiday-soft: rgb(255 107 116 / 0.12);
-    --weekend: rgb(255 107 116 / 0.05);
+    --paper: #161214;
+    --surface: #1f1a1d;
+    --ink: #f2ede9;
+    --ink-muted: #b3aaa8;
+    --ink-faint: #7a7072;
+    --rule: #322b2e;
+    --rule-strong: #4b4245;
+    --primary: #f2ede9;
+    --primary-ink: #161214;
+    --primary-soft: rgb(242 237 233 / 0.08);
+    --brand: #e0344f;
+    --marigold: #f2b632;
+    --marigold-ink: #f2b632;
+    --marigold-soft: rgb(242 182 50 / 0.14);
+    --holiday: #ff6474;
+    --holiday-soft: rgb(255 100 116 / 0.12);
+    --weekend: rgb(255 100 116 / 0.05);
   }
+}
+
+/*
+ * A strip woven like Dhaka cloth: stepped crimson and marigold diamonds on black. It
+ * heads each page's main card and is the one ornament on the site.
+ */
+.dhaka {
+  height: 0.875rem;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 16' shape-rendering='crispEdges'%3E%3Crect width='32' height='16' fill='%231d1a1c'/%3E%3Cpath d='M14 0h4v2h-4zM10 2h12v2h-12zM6 4h20v2h-20zM2 6h28v2h-28zM2 8h28v2h-28zM6 10h20v2h-20zM10 12h12v2h-12zM14 14h4v2h-4z' fill='%23b3122f'/%3E%3Cpath d='M14 4h4v2h-4zM10 6h12v2h-12zM10 8h12v2h-12zM14 10h4v2h-4z' fill='%23e3a20b'/%3E%3Cpath d='M15 7h2v2h-2zM0 0h6v2H2v2H0zM32 0h-6v2h4v2h2zM0 16h6v-2H2v-2H0zM32 16h-6v-2h4v-2h2z' fill='%23f2ede9'/%3E%3C/svg%3E")
+    repeat-x left / 1.75rem 0.875rem;
 }
 
 @layer base {
@@ -80,11 +94,11 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--primary);
+    outline: 2px solid var(--brand);
     outline-offset: 2px;
   }
 
   ::selection {
-    background: var(--primary-soft);
+    background: var(--marigold-soft);
   }
 }
