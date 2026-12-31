@@ -32,7 +32,7 @@ import { cn, range } from "@/lib/utils";
 const SATURDAY = 6;
 
 // Tithis worth noticing in a month view: Ekadashi in both halves, Purnima and Aunsi.
-const MOON_DAYS = new Set([10, 14, 25, 29]);
+export const MOON_DAYS = new Set([10, 14, 25, 29]);
 
 /** A BS month, a week to a row, with holidays, tithis and the AD date of every day. */
 export function MonthCalendar({ day, today }: { day: DayNumber; today: DayNumber }) {
@@ -82,7 +82,6 @@ export function MonthCalendar({ day, today }: { day: DayNumber; today: DayNumber
 
   return (
     <div className="overflow-hidden rounded-xl border border-rule bg-surface">
-      <div aria-hidden className="dhaka" />
       <div className="p-3 sm:p-5">
         <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3 px-1">
           <div>
