@@ -20,7 +20,9 @@ export function ConverterPage() {
   const { day, today } = days;
   return (
     <>
-      <Converter day={day} />
+      <div className="rounded-2xl border border-rule bg-surface p-5 shadow-[0_1px_2px_rgb(22_24_39/0.04),0_8px_24px_-12px_rgb(22_24_39/0.12)] sm:p-7">
+        <Converter day={day} />
+      </div>
       <div className="mt-8">
         <SlideRule day={day} today={today} script={script} />
       </div>
@@ -40,7 +42,7 @@ function MoreAboutThisDate({ day, today }: { day: number; today: number }) {
 
   const rows = [
     {
-      href: "/calendar/",
+      href: "/",
       title: "Calendar",
       text: `${BS_MONTHS.latin[bs.month - 1]} ${bs.year} has ${daysInMonth(bs.year, bs.month)} days. Next national day: ${next.name}, ${relativeDays(next.at, today).toLowerCase()}.`,
     },
@@ -64,7 +66,7 @@ function MoreAboutThisDate({ day, today }: { day: number; today: number }) {
           href={withSelection(r.href)}
           className="group grid gap-x-8 gap-y-1 border-b border-rule py-4 sm:grid-cols-[10rem_1fr]"
         >
-          <span className="font-medium group-hover:text-cobalt">{r.title}</span>
+          <span className="font-medium group-hover:text-primary">{r.title}</span>
           <span className="text-ink-muted group-hover:text-ink">{r.text}</span>
         </Link>
       ))}

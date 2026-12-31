@@ -22,7 +22,7 @@ export function DayTimeline({ day, p, now }: { day: number; p: Panchang; now: nu
           .map((h) => (
             <span
               key={h}
-              className="absolute -translate-x-1/2"
+              className={cn("absolute whitespace-nowrap", h === last ? "-translate-x-full" : "-translate-x-1/2")}
               style={{ left: `${((h - first) / (last - first)) * 100}%` }}
             >
               {h % 12 || 12} {h < 12 ? "AM" : "PM"}
@@ -35,7 +35,7 @@ export function DayTimeline({ day, p, now }: { day: number; p: Panchang; now: nu
           <span className="w-24 shrink-0 text-sm text-ink-muted">{tone === "avoid" ? "Avoid" : "Auspicious"}</span>
           <div className="relative h-11 flex-1 border-t border-rule">
             <div
-              className="absolute inset-y-1.5 rounded-sm bg-weekend"
+              className="absolute inset-y-1.5 rounded-sm bg-marigold-soft"
               style={{ left: `${x(p.sunrise)}%`, width: `${x(p.sunset) - x(p.sunrise)}%` }}
             />
             {MUHURTAS.filter((m) => m.tone === tone).map((m) => {

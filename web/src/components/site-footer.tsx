@@ -8,7 +8,7 @@ export function SiteFooter() {
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4 py-6 text-sm text-ink-muted sm:px-6">
         <p>
           Open source under the MIT license, by{" "}
-          <a href="https://github.com/aagantech" className="text-ink hover:text-cobalt">
+          <a href="https://github.com/aagantech" className="text-ink hover:text-primary">
             Aagan Tech
           </a>
           .

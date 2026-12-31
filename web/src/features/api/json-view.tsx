@@ -43,13 +43,13 @@ function highlight(json: string) {
       );
     } else if (string) {
       out.push(
-        <span key={match.index} className="text-cobalt">
+        <span key={match.index} className="text-primary">
           {string}
         </span>,
       );
     } else {
       out.push(
-        <span key={match.index} className="text-brass">
+        <span key={match.index} className="text-marigold">
           {number ?? literal}
         </span>,
       );

@@ -15,7 +15,7 @@ export default function Page() {
       <PageIntro title="Panchang and muhurta">
         The five limbs of the day and the times to use or avoid, calculated from the positions of the sun and moon over
         Kathmandu.{" "}
-        <Link href="/about/#panchang" className="text-ink underline underline-offset-4 hover:text-cobalt">
+        <Link href="/about/#panchang" className="text-ink underline underline-offset-4 hover:text-primary">
           How it&apos;s worked out
         </Link>
       </PageIntro>

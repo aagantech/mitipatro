@@ -8,8 +8,8 @@ import { cn } from "@/lib/utils";
 import { useLinkWithSelection } from "@/lib/selection";
 
 const SECTIONS = [
-  { href: "/", label: "Converter" },
-  { href: "/calendar/", label: "Calendar" },
+  { href: "/", label: "Calendar" },
+  { href: "/converter/", label: "Converter" },
   { href: "/panchang/", label: "Panchang" },
   { href: "/api/", label: "API" },
   { href: "/about/", label: "About" },
@@ -35,7 +35,7 @@ export function SiteHeader() {
               aria-current={current(s.href) ? "page" : undefined}
               className={cn(
                 "flex items-center border-b-2 pt-0.5 transition-colors",
-                current(s.href) ? "border-cobalt text-ink" : "border-transparent text-ink-muted hover:text-ink",
+                current(s.href) ? "border-primary text-ink" : "border-transparent text-ink-muted hover:text-ink",
               )}
             >
               {s.label}

@@ -1,14 +1,13 @@
-import { PageIntro } from "@/components/page-intro";
-import { ConverterPage } from "@/features/converter/converter-page";
+import { CalendarPage } from "@/features/calendar/calendar-page";
 
+/** The calendar is what most visitors come for, so the site opens on it. */
 export default function Page() {
   return (
     <>
-      <PageIntro title="Nepali and English dates, lined up day by day">
-        Change any part of either date, or drag the scale to move through time. Bikram Sambat months run 29 to 32 days
-        and start partway through English ones; the scale shows exactly where.
-      </PageIntro>
-      <ConverterPage />
+      <h1 className="sr-only">Nepali calendar</h1>
+      <div className="pt-8 sm:pt-10">
+        <CalendarPage />
+      </div>
     </>
   );
 }

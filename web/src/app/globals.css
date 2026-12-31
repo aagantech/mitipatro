@@ -4,9 +4,9 @@
 @custom-variant dark (@media (prefers-color-scheme: dark));
 
 /*
- * Drafting-table palette: cool film-grey paper, graphite ink and a cobalt
- * cursor. Holidays are red, as Nepal reads them; brass marks the moon's days.
- * Colours are named for what they do.
+ * Colours from a Nepali festival day: indigo for what you've picked,
+ * vermilion for holidays, marigold (sayapatri) for today and the moon's
+ * days, on clean neutral paper. Colours are named for what they do.
  */
 @theme inline {
   --font-sans: var(--font-plex-sans), var(--font-plex-devanagari), ui-sans-serif, system-ui, sans-serif;
@@ -19,10 +19,12 @@
   --color-ink-faint: var(--ink-faint);
   --color-rule: var(--rule);
   --color-rule-strong: var(--rule-strong);
-  --color-cobalt: var(--cobalt);
-  --color-cobalt-ink: var(--cobalt-ink);
-  --color-cobalt-soft: var(--cobalt-soft);
-  --color-brass: var(--brass);
+  --color-primary: var(--primary);
+  --color-primary-strong: var(--primary-strong);
+  --color-primary-ink: var(--primary-ink);
+  --color-primary-soft: var(--primary-soft);
+  --color-marigold: var(--marigold);
+  --color-marigold-soft: var(--marigold-soft);
   --color-holiday: var(--holiday);
   --color-holiday-soft: var(--holiday-soft);
   --color-weekend: var(--weekend);
@@ -30,39 +32,43 @@
 
 :root {
   color-scheme: light;
-  --paper: #f5f7f6;
+  --paper: #f7f7fb;
   --surface: #ffffff;
-  --ink: #1d2422;
-  --ink-muted: #5c6864;
-  --ink-faint: #8b9692;
-  --rule: #d9dfdc;
-  --rule-strong: #a9b3af;
-  --cobalt: #2f5bd3;
-  --cobalt-ink: #ffffff;
-  --cobalt-soft: rgb(47 91 211 / 0.08);
-  --brass: #94680f;
-  --holiday: #c42a35;
-  --holiday-soft: rgb(196 42 53 / 0.07);
-  --weekend: rgb(29 36 34 / 0.04);
+  --ink: #161827;
+  --ink-muted: #585d72;
+  --ink-faint: #9095a8;
+  --rule: #e4e5ee;
+  --rule-strong: #c3c6d4;
+  --primary: #3d4ee6;
+  --primary-strong: #2a37b8;
+  --primary-ink: #ffffff;
+  --primary-soft: rgb(61 78 230 / 0.08);
+  --marigold: #e8930c;
+  --marigold-soft: rgb(232 147 12 / 0.14);
+  --holiday: #dc2f3c;
+  --holiday-soft: rgb(220 47 60 / 0.08);
+  --weekend: rgb(220 47 60 / 0.035);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
-    --paper: #141817;
-    --surface: #1a1f1e;
-    --ink: #e4e9e7;
-    --ink-muted: #9ca7a3;
-    --ink-faint: #6b7672;
-    --rule: #2a3230;
-    --rule-strong: #46514d;
-    --cobalt: #86a2ff;
-    --cobalt-ink: #0e1a3d;
-    --cobalt-soft: rgb(134 162 255 / 0.12);
-    --brass: #d9a845;
-    --holiday: #f2797f;
-    --holiday-soft: rgb(242 121 127 / 0.1);
-    --weekend: rgb(228 233 231 / 0.04);
+    --paper: #0e1019;
+    --surface: #161927;
+    --ink: #eceef8;
+    --ink-muted: #a2a7bd;
+    --ink-faint: #676c84;
+    --rule: #262a3c;
+    --rule-strong: #3d4259;
+    --primary: #8b98ff;
+    --primary-strong: #4a58e8;
+    --primary-ink: #0e1019;
+    --primary-soft: rgb(139 152 255 / 0.13);
+    --marigold: #ffb53d;
+    --marigold-soft: rgb(255 181 61 / 0.15);
+    --holiday: #ff6b74;
+    --holiday-soft: rgb(255 107 116 / 0.12);
+    --weekend: rgb(255 107 116 / 0.05);
   }
 }
 
@@ -74,11 +80,11 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--cobalt);
+    outline: 2px solid var(--primary);
     outline-offset: 2px;
   }
 
   ::selection {
-    background: var(--cobalt-soft);
+    background: var(--primary-soft);
   }
 }
