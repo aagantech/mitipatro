@@ -1,0 +1,13 @@
+{
+  "about": "National days that fall on the same Bikram Sambat date every year, with the year each was first observed. Festivals that follow the moon (Dashain, Tihar, Holi...) move every year and are not listed.",
+  "days": [
+    { "month": 1, "day": 1, "name": "Nepali New Year", "name_ne": "नयाँ वर्ष", "since": 2000 },
+    { "month": 1, "day": 11, "name": "Loktantra Diwas", "name_ne": "लोकतन्त्र दिवस", "since": 2064 },
+    { "month": 2, "day": 15, "name": "Republic Day", "name_ne": "गणतन्त्र दिवस", "since": 2066 },
+    { "month": 6, "day": 3, "name": "Constitution Day", "name_ne": "संविधान दिवस", "since": 2073 },
+    { "month": 9, "day": 27, "name": "Prithvi Jayanti", "name_ne": "पृथ्वी जयन्ती", "since": 2000 },
+    { "month": 10, "day": 1, "name": "Maghe Sankranti", "name_ne": "माघे संक्रान्ति", "since": 2000 },
+    { "month": 10, "day": 16, "name": "Martyrs' Day", "name_ne": "शहीद दिवस", "since": 2000 },
+    { "month": 11, "day": 7, "name": "Prajatantra Diwas", "name_ne": "प्रजातन्त्र दिवस", "since": 2008 }
+  ]
+}

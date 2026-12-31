@@ -1,0 +1,36 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mitipatro"
+version = "0.1.0"
+description = "Nepali (Bikram Sambat) date conversion and calendars, with a free static JSON API"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.9"
+authors = [{ name = "Aagan Tech" }]
+keywords = ["nepali", "nepal", "bikram sambat", "bs", "calendar", "date converter", "patro", "miti"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Operating System :: OS Independent",
+  "Topic :: Software Development :: Libraries",
+  "Natural Language :: Nepali",
+]
+
+[project.urls]
+Homepage = "https://aagantech.github.io/mitipatro/"
+Source = "https://github.com/aagantech/mitipatro"
+
+[project.scripts]
+mitipatro = "mitipatro.cli:main"
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mitipatro"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--doctest-modules --import-mode=importlib"

@@ -1,0 +1,16 @@
+{
+  "about": "Known BS-AD pairs checked by both the Python and the TypeScript tests. weekday: 0 = Sunday.",
+  "conversions": [
+    { "bs": "2000-01-01", "ad": "1943-04-14", "weekday": 3, "note": "first supported day" },
+    { "bs": "2063-01-11", "ad": "2006-04-24", "weekday": 1, "note": "Jana Andolan II ends" },
+    { "bs": "2065-02-15", "ad": "2008-05-28", "weekday": 3, "note": "republic declared" },
+    { "bs": "2070-01-01", "ad": "2013-04-14", "weekday": 0, "note": "New Year 2070" },
+    { "bs": "2072-06-03", "ad": "2015-09-20", "weekday": 0, "note": "constitution promulgated" },
+    { "bs": "2079-01-01", "ad": "2022-04-14", "weekday": 4, "note": "New Year 2079" },
+    { "bs": "2080-01-01", "ad": "2023-04-14", "weekday": 5, "note": "New Year 2080" },
+    { "bs": "2081-01-01", "ad": "2024-04-13", "weekday": 6, "note": "New Year 2081" },
+    { "bs": "2082-01-01", "ad": "2025-04-14", "weekday": 1, "note": "New Year 2082" },
+    { "bs": "2083-09-16", "ad": "2026-12-31", "weekday": 4, "note": "last day of AD 2026" },
+    { "bs": "2090-12-30", "ad": "2034-04-13", "weekday": 4, "note": "last supported day" }
+  ]
+}
