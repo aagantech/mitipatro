@@ -26,7 +26,7 @@ Source = "https://github.com/aagantech/mitipatro"
 mitipatro = "mitipatro.cli:main"
 
 [project.optional-dependencies]
-dev = ["pytest>=8"]
+dev = ["pytest>=8", "ruff>=0.8", "mypy>=1.13"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/mitipatro"]
@@ -34,3 +34,16 @@ packages = ["src/mitipatro"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "--doctest-modules --import-mode=importlib"
+
+[tool.ruff]
+line-length = 120
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF", "PT"]
+# ruff format owns line length; long string literals are left whole.
+ignore = ["E501"]
+
+[tool.mypy]
+strict = true
+files = ["src"]

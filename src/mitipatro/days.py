@@ -19,7 +19,8 @@ class NationalDay:
 
 
 NATIONAL_DAYS: tuple[NationalDay, ...] = tuple(
-    NationalDay(**d) for d in json.loads(resources.files(__package__).joinpath("national_days.json").read_text("utf-8"))["days"]
+    NationalDay(**d)
+    for d in json.loads(resources.files(__package__).joinpath("national_days.json").read_text("utf-8"))["days"]
 )
 
 

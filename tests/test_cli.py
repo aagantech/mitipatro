@@ -20,4 +20,6 @@ def test_calendar_grid():
     lines = out.splitlines()
     assert lines[0].strip() == "Poush 2083  (Dec 2026 - Jan 2027)"
     assert lines[2].endswith("1    2    3    4")  # 1 Poush is a Wednesday
-    assert "[16]" in out and "27*" in out and "Prithvi Jayanti" in out
+    assert "[16]" in out
+    assert "27*" in out
+    assert "Prithvi Jayanti" in out
