@@ -38,48 +38,51 @@ export function PanchangView({ day, today }: { day: DayNumber; today: DayNumber 
 
   return (
     <div>
-      <div className="relative flex flex-wrap items-end justify-between gap-4 overflow-hidden rounded-2xl bg-primary-strong p-5 text-white sm:p-7">
-        <div>
-          <p lang="ne" className="text-3xl leading-snug font-semibold sm:text-4xl">
-            {formatBs(bs, "devanagari")}
-          </p>
-          <p className="mt-1 text-lg text-white/90">
-            {formatBs(bs)}
-            <span className="text-white/70">, {formatAd(day, { withWeekday: false })}</span>
-          </p>
-          {holidays.length > 0 && (
-            <p className="mt-3 inline-flex rounded-full bg-marigold px-3 py-1 text-sm font-medium text-[#161827]">
-              {holidays.map((h) => h.name).join(", ")}
+      <div className="overflow-hidden rounded-xl border border-rule bg-surface">
+        <div aria-hidden className="dhaka" />
+        <div className="flex flex-wrap items-end justify-between gap-4 p-5 sm:p-7">
+          <div>
+            <p lang="ne" className="font-display text-3xl leading-tight font-semibold sm:text-4xl">
+              {formatBs(bs, "devanagari")}
             </p>
-          )}
-        </div>
-        <div className="flex items-center gap-2">
-          <StepButton label="Previous day" disabled={day <= FIRST_DAY} onClick={() => selectDay(day - 1)}>
-            <ChevronLeft className="size-5" aria-hidden />
-          </StepButton>
-          <label className="text-sm">
-            <span className="sr-only">Go to an English date</span>
-            <input
-              type="date"
-              value={isoFromDay(day)}
-              min={isoFromDay(FIRST_DAY)}
-              max={isoFromDay(LAST_DAY)}
-              onChange={(e) => {
-                if (!e.target.value) return;
-                const next = dayFromIso(e.target.value);
-                if (inRange(next)) selectDay(next);
-              }}
-              className="h-9 rounded-lg border border-white/25 bg-white/10 px-2.5 text-white tabular-nums [color-scheme:dark]"
-            />
-          </label>
-          <StepButton label="Next day" disabled={day >= LAST_DAY} onClick={() => selectDay(day + 1)}>
-            <ChevronRight className="size-5" aria-hidden />
-          </StepButton>
+            <p className="mt-1 text-lg">
+              {formatBs(bs)}
+              <span className="text-ink-muted">, {formatAd(day, { withWeekday: false })}</span>
+            </p>
+            {holidays.length > 0 && (
+              <p className="mt-3 inline-flex rounded-md bg-holiday px-2.5 py-1 text-sm font-medium text-white">
+                {holidays.map((h) => h.name).join(", ")}
+              </p>
+            )}
+          </div>
+          <div className="flex items-center gap-2">
+            <StepButton label="Previous day" disabled={day <= FIRST_DAY} onClick={() => selectDay(day - 1)}>
+              <ChevronLeft className="size-5" aria-hidden />
+            </StepButton>
+            <label className="text-sm">
+              <span className="sr-only">Go to an English date</span>
+              <input
+                type="date"
+                value={isoFromDay(day)}
+                min={isoFromDay(FIRST_DAY)}
+                max={isoFromDay(LAST_DAY)}
+                onChange={(e) => {
+                  if (!e.target.value) return;
+                  const next = dayFromIso(e.target.value);
+                  if (inRange(next)) selectDay(next);
+                }}
+                className="h-9 rounded-lg border border-rule bg-surface px-2.5 tabular-nums"
+              />
+            </label>
+            <StepButton label="Next day" disabled={day >= LAST_DAY} onClick={() => selectDay(day + 1)}>
+              <ChevronRight className="size-5" aria-hidden />
+            </StepButton>
+          </div>
         </div>
       </div>
 
-      <section aria-labelledby="limbs" className="mt-6 rounded-2xl border border-rule bg-surface p-5 sm:p-7">
-        <h2 id="limbs" className="text-xl font-semibold tracking-tight">
+      <section aria-labelledby="limbs" className="mt-6 rounded-xl border border-rule bg-surface p-5 sm:p-7">
+        <h2 id="limbs" className="font-display text-2xl font-semibold">
           Panchang
         </h2>
         <p className="mt-1 text-sm text-ink-muted">
@@ -134,8 +137,8 @@ export function PanchangView({ day, today }: { day: DayNumber; today: DayNumber 
         </div>
       </section>
 
-      <section aria-labelledby="muhurta" className="mt-6 rounded-2xl border border-rule bg-surface p-5 sm:p-7">
-        <h2 id="muhurta" className="text-xl font-semibold tracking-tight">
+      <section aria-labelledby="muhurta" className="mt-6 rounded-xl border border-rule bg-surface p-5 sm:p-7">
+        <h2 id="muhurta" className="font-display text-2xl font-semibold">
           Muhurta
         </h2>
         <p className="mt-1 text-sm text-ink-muted">
@@ -197,7 +200,7 @@ function StepButton({ label, disabled, onClick, children }: StepButtonProps) {
       title={label}
       disabled={disabled}
       onClick={onClick}
-      className="flex size-9 items-center justify-center rounded-lg border border-white/25 text-white transition-colors hover:bg-white/15 disabled:pointer-events-none disabled:opacity-40"
+      className="flex size-9 items-center justify-center rounded-lg border border-rule text-ink-muted transition-colors hover:bg-primary-soft hover:text-ink disabled:pointer-events-none disabled:opacity-40"
     >
       {children}
     </button>
