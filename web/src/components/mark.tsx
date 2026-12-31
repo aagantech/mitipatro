@@ -1,13 +1,24 @@
-/** Two offset scales and a cursor: the two calendars, lined up. */
+import { useId } from "react";
+
+/**
+ * A wall calendar holding the sun and a crescent moon. A tithi is how far the
+ * moon has moved from the sun, so the mark shows what a patro is reckoned from.
+ */
 export function Mark({ className }: { className?: string }) {
+  const mask = useId();
   return (
     <svg viewBox="0 0 32 32" aria-hidden className={className}>
-      <rect width="32" height="32" rx="7" className="fill-ink" />
-      <g strokeWidth="1.6" strokeLinecap="round" className="stroke-paper">
-        <path d="M7 7v5M11 7v3M15 7v3M19 7v3M23 7v5M27 7v3" />
-        <path d="M5 25v-5M9 25v-3M13 25v-3M17 25v-3M21 25v-5M25 25v-3" />
-      </g>
-      <path d="M16 4v24" strokeWidth="2" strokeLinecap="round" className="stroke-cobalt" />
+      <defs>
+        <mask id={mask}>
+          <rect width="32" height="32" fill="#fff" />
+          <circle cx="22.6" cy="15" r="6" fill="#000" />
+        </mask>
+      </defs>
+      <rect y="3" width="32" height="29" rx="8" fill="#3d4ee6" />
+      <rect x="8.5" y="0.5" width="3.4" height="7" rx="1.7" fill="#2a37b8" />
+      <rect x="20.1" y="0.5" width="3.4" height="7" rx="1.7" fill="#2a37b8" />
+      <circle cx="13" cy="19.5" r="6.6" fill="#ffb53d" />
+      <circle cx="19.2" cy="17.6" r="6.8" fill="#fff" mask={`url(#${mask})`} />
     </svg>
   );
 }
