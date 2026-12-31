@@ -51,7 +51,7 @@ d.format(nepali=True)             # "१६ पुस २०८३, बिही
 d + 30, d - BSDate(2083, 1, 1)    # dates and day counts
 ```
 
-It has no dependencies and runs on Python 3.9 and later.
+It has no dependencies and runs on Python 3.10 and later.
 
 ## Command line
 
