@@ -38,17 +38,19 @@ export function PanchangView({ day, today }: { day: DayNumber; today: DayNumber 
 
   return (
     <div>
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-rule pb-6">
+      <div className="relative flex flex-wrap items-end justify-between gap-4 overflow-hidden rounded-2xl bg-primary-strong p-5 text-white sm:p-7">
         <div>
-          <p lang="ne" className="text-3xl leading-snug font-medium sm:text-4xl">
+          <p lang="ne" className="text-3xl leading-snug font-semibold sm:text-4xl">
             {formatBs(bs, "devanagari")}
           </p>
-          <p className="mt-1 text-lg">
+          <p className="mt-1 text-lg text-white/90">
             {formatBs(bs)}
-            <span className="text-ink-muted">, {formatAd(day, { withWeekday: false })}</span>
+            <span className="text-white/70">, {formatAd(day, { withWeekday: false })}</span>
           </p>
           {holidays.length > 0 && (
-            <p className="mt-1 font-medium text-holiday">{holidays.map((h) => h.name).join(", ")}</p>
+            <p className="mt-3 inline-flex rounded-full bg-marigold px-3 py-1 text-sm font-medium text-[#161827]">
+              {holidays.map((h) => h.name).join(", ")}
+            </p>
           )}
         </div>
         <div className="flex items-center gap-2">
@@ -67,7 +69,7 @@ export function PanchangView({ day, today }: { day: DayNumber; today: DayNumber 
                 const next = dayFromIso(e.target.value);
                 if (inRange(next)) selectDay(next);
               }}
-              className="h-9 rounded-md border border-rule bg-surface px-2.5 tabular-nums"
+              className="h-9 rounded-lg border border-white/25 bg-white/10 px-2.5 text-white tabular-nums [color-scheme:dark]"
             />
           </label>
           <StepButton label="Next day" disabled={day >= LAST_DAY} onClick={() => selectDay(day + 1)}>
@@ -76,7 +78,7 @@ export function PanchangView({ day, today }: { day: DayNumber; today: DayNumber 
         </div>
       </div>
 
-      <section aria-labelledby="limbs" className="mt-8">
+      <section aria-labelledby="limbs" className="mt-6 rounded-2xl border border-rule bg-surface p-5 sm:p-7">
         <h2 id="limbs" className="text-xl font-semibold tracking-tight">
           Panchang
         </h2>
@@ -132,7 +134,7 @@ export function PanchangView({ day, today }: { day: DayNumber; today: DayNumber 
         </div>
       </section>
 
-      <section aria-labelledby="muhurta" className="mt-12">
+      <section aria-labelledby="muhurta" className="mt-6 rounded-2xl border border-rule bg-surface p-5 sm:p-7">
         <h2 id="muhurta" className="text-xl font-semibold tracking-tight">
           Muhurta
         </h2>
@@ -195,7 +197,7 @@ function StepButton({ label, disabled, onClick, children }: StepButtonProps) {
       title={label}
       disabled={disabled}
       onClick={onClick}
-      className="flex size-9 items-center justify-center rounded-md border border-rule text-ink-muted transition-colors hover:bg-cobalt-soft hover:text-ink disabled:pointer-events-none disabled:opacity-40"
+      className="flex size-9 items-center justify-center rounded-lg border border-white/25 text-white transition-colors hover:bg-white/15 disabled:pointer-events-none disabled:opacity-40"
     >
       {children}
     </button>

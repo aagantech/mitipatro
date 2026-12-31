@@ -51,7 +51,7 @@ export function ApiPlayground() {
             }}
             className={cn(
               "block w-full border-l-2 px-4 py-3 text-left outline-offset-[-2px] transition-colors",
-              e.id === endpoint.id ? "border-cobalt bg-cobalt-soft" : "border-transparent hover:bg-cobalt-soft",
+              e.id === endpoint.id ? "border-primary bg-primary-soft" : "border-transparent hover:bg-primary-soft",
             )}
           >
             <span className="block text-sm font-medium">{e.title}</span>
@@ -101,7 +101,7 @@ function ResponsePanel({ response, url }: { response: Response; url: string }) {
       ) : (
         <div>
           <p className="mb-2 text-sm text-ink-muted">
-            <span className={cn("font-medium", response.status === 200 ? "text-ink" : "text-brass")}>
+            <span className={cn("font-medium", response.status === 200 ? "text-ink" : "text-marigold")}>
               {response.status === 200 ? "200 OK" : response.status}
             </span>{" "}
             in {response.ms} ms

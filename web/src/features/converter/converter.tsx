@@ -78,7 +78,7 @@ export function Converter({ day }: { day: DayNumber }) {
         </Part>
       </DateGroup>
 
-      <span aria-hidden className="hidden pt-9 text-3xl font-light text-ink-faint md:block">
+      <span aria-hidden className="hidden pt-9 text-3xl font-light text-primary md:block">
         =
       </span>
 
@@ -164,7 +164,7 @@ function Part({ label, value, text, onChange, children }: PartProps) {
       <select
         value={value}
         onChange={(e) => onChange(Number(e.target.value))}
-        className="absolute inset-0 w-full cursor-pointer appearance-none border-b-2 border-dashed border-rule-strong bg-transparent py-0.5 pr-6 text-[2rem] leading-tight font-medium tracking-tight tabular-nums transition-colors outline-none group-hover:border-ink focus-visible:border-solid focus-visible:border-cobalt sm:text-[2.5rem]"
+        className="absolute inset-0 w-full cursor-pointer appearance-none border-b-2 border-dashed border-rule-strong bg-transparent py-0.5 pr-6 text-[2rem] leading-tight font-medium tracking-tight tabular-nums transition-colors outline-none group-hover:border-ink focus-visible:border-solid focus-visible:border-primary sm:text-[2.5rem]"
       >
         {children}
       </select>
