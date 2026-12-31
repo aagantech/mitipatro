@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { ScriptToggle } from "@/components/script-toggle";
 import {
@@ -38,6 +38,7 @@ const MOON_DAYS = new Set([10, 14, 25, 29]);
 export function MonthCalendar({ day, today }: { day: DayNumber; today: DayNumber }) {
   const [script] = useScript();
   const bs = dayToBs(day);
+  const todayBs = dayToBs(today);
   const firstDay = bsToDay({ year: bs.year, month: bs.month, day: 1 });
   const length = daysInMonth(bs.year, bs.month);
   const cells: (DayNumber | null)[] = [
@@ -46,10 +47,10 @@ export function MonthCalendar({ day, today }: { day: DayNumber; today: DayNumber
   ];
   const weeks = range(0, Math.ceil(cells.length / 7) - 1).map((w) => cells.slice(w * 7, w * 7 + 7));
 
-  const goToMonth = (step: number) => {
-    const month = bs.month + step;
-    const year = bs.year + Math.floor((month - 1) / 12);
-    selectDay(bsToDay(clampBs({ year, month: ((month - 1 + 12) % 12) + 1, day: bs.day })));
+  const goTo = (year: number, month: number) => selectDay(bsToDay(clampBs({ year, month, day: bs.day })));
+  const step = (by: number) => {
+    const month = bs.month + by;
+    goTo(bs.year + Math.floor((month - 1) / 12), ((month - 1 + 12) % 12) + 1);
   };
 
   // Keep keyboard focus on the selected day as the arrow keys move it.
@@ -61,52 +62,118 @@ export function MonthCalendar({ day, today }: { day: DayNumber; today: DayNumber
     grid.current?.querySelector<HTMLButtonElement>('[aria-pressed="true"]')?.focus();
   }, [day]);
 
+  // On narrow screens the month pills scroll; keep the chosen one in view.
+  const months = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const row = months.current;
+    const pill = row?.querySelector<HTMLElement>('[aria-checked="true"]');
+    if (!row || !pill) return;
+    row.scrollTo({ left: pill.offsetLeft - (row.clientWidth - pill.offsetWidth) / 2, behavior: "smooth" });
+  }, [bs.month]);
+
   const onKeyDown = (e: React.KeyboardEvent) => {
     const steps: Record<string, number> = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 };
-    const step = steps[e.key];
-    if (step === undefined) return;
+    const by = steps[e.key];
+    if (by === undefined) return;
     e.preventDefault();
     keyboardMove.current = true;
-    selectDay(day + step);
+    selectDay(day + by);
   };
 
   return (
-    <div>
-      <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+    <div className="rounded-2xl border border-rule bg-surface p-3 shadow-[0_1px_2px_rgb(22_24_39/0.04),0_8px_24px_-12px_rgb(22_24_39/0.12)] sm:p-5">
+      <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3 px-1">
         <div>
           <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
             {BS_MONTHS.latin[bs.month - 1]} {bs.year}
-            <span lang="ne" className="ml-3 font-normal text-ink-muted">
+            <span lang="ne" className="ml-3 font-normal text-primary">
               {BS_MONTHS.devanagari[bs.month - 1]} {numerals(bs.year, "devanagari")}
             </span>
           </h2>
-          <p className="mt-1 text-ink-muted">
+          <p className="mt-1 text-sm text-ink-muted">
             {formatAd(firstDay, { withWeekday: false })} to {formatAd(firstDay + length - 1, { withWeekday: false })},{" "}
             {length} days
           </p>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2">
           <ScriptToggle />
-          <div className="flex">
-            <MonthButton
+          <div className="flex items-center rounded-lg border border-rule">
+            <IconButton
               label="Previous month"
               disabled={bs.year === FIRST_YEAR && bs.month === 1}
-              onClick={() => goToMonth(-1)}
+              onClick={() => step(-1)}
             >
               <ChevronLeft className="size-5" aria-hidden />
-            </MonthButton>
-            <MonthButton
-              label="Next month"
-              disabled={bs.year === LAST_YEAR && bs.month === 12}
-              onClick={() => goToMonth(1)}
+            </IconButton>
+            <button
+              type="button"
+              onClick={() => selectDay(today)}
+              className="h-9 border-x border-rule px-3 text-sm font-medium transition-colors hover:bg-primary-soft hover:text-primary"
             >
+              Today
+            </button>
+            <IconButton label="Next month" disabled={bs.year === LAST_YEAR && bs.month === 12} onClick={() => step(1)}>
               <ChevronRight className="size-5" aria-hidden />
-            </MonthButton>
+            </IconButton>
           </div>
         </div>
       </div>
 
-      <table ref={grid} onKeyDown={onKeyDown} className="mt-5 w-full table-fixed border-collapse">
+      <div className="mt-4 flex items-center gap-2">
+        <div
+          ref={months}
+          role="radiogroup"
+          aria-label="Month"
+          className="relative flex min-w-0 flex-1 gap-1 overflow-x-auto pb-1"
+        >
+          {BS_MONTHS.latin.map((name, i) => {
+            const month = i + 1;
+            const active = month === bs.month;
+            const holdsToday = bs.year === todayBs.year && month === todayBs.month;
+            return (
+              <button
+                key={name}
+                type="button"
+                role="radio"
+                aria-checked={active}
+                onClick={() => goTo(bs.year, month)}
+                className={cn(
+                  "relative shrink-0 rounded-full px-3 py-1.5 text-sm transition-colors",
+                  active
+                    ? "bg-primary font-medium text-primary-ink"
+                    : "text-ink-muted hover:bg-primary-soft hover:text-primary",
+                )}
+              >
+                {name.slice(0, 3)}
+                <span className="sr-only">{name.slice(3)}</span>
+                {holdsToday && !active && (
+                  <span aria-hidden className="absolute top-1 right-1 size-1.5 rounded-full bg-marigold" />
+                )}
+              </button>
+            );
+          })}
+        </div>
+        <label className="relative shrink-0">
+          <span className="sr-only">Year</span>
+          <select
+            value={bs.year}
+            onChange={(e) => goTo(Number(e.target.value), bs.month)}
+            className="h-9 cursor-pointer appearance-none rounded-lg border border-rule bg-surface pr-8 pl-3 text-sm font-medium tabular-nums"
+          >
+            {range(FIRST_YEAR, LAST_YEAR).map((y) => (
+              <option key={y} value={y}>
+                {y}
+              </option>
+            ))}
+          </select>
+          <ChevronDown
+            aria-hidden
+            className="pointer-events-none absolute top-1/2 right-2.5 size-4 -translate-y-1/2 text-ink-muted"
+          />
+        </label>
+      </div>
+
+      <table ref={grid} onKeyDown={onKeyDown} className="mt-3 w-full table-fixed border-separate border-spacing-1">
         <caption className="sr-only">
           The days of {BS_MONTHS.latin[bs.month - 1]} {bs.year}. Saturdays and national days are holidays.
         </caption>
@@ -118,7 +185,7 @@ export function MonthCalendar({ day, today }: { day: DayNumber; today: DayNumber
                 scope="col"
                 abbr={name}
                 className={cn(
-                  "border-b border-rule-strong px-1.5 pb-2 text-left text-sm font-normal sm:px-2.5",
+                  "px-1.5 py-2 text-left text-xs font-medium sm:px-2.5 sm:text-sm",
                   i === SATURDAY ? "text-holiday" : "text-ink-muted",
                 )}
               >
@@ -133,7 +200,7 @@ export function MonthCalendar({ day, today }: { day: DayNumber; today: DayNumber
               {range(0, 6).map((i) => {
                 const cell = week[i] ?? null;
                 return (
-                  <td key={i} className="border-b border-rule p-0 align-top">
+                  <td key={i} className="p-0 align-top">
                     {cell !== null && (
                       <DayCell
                         day={cell}
@@ -152,21 +219,17 @@ export function MonthCalendar({ day, today }: { day: DayNumber; today: DayNumber
         </tbody>
       </table>
 
-      <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm text-ink-muted">
+      <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1 px-1 text-sm text-ink-muted">
         <span className="inline-flex items-center gap-2">
-          <span aria-hidden className="size-3 rounded-sm bg-holiday" />
+          <span aria-hidden className="size-3 rounded bg-holiday" />
           Public holiday
         </span>
         <span className="inline-flex items-center gap-2">
-          <span aria-hidden className="text-brass">
-            ●
-          </span>
+          <span aria-hidden className="size-2 rounded-full bg-marigold" />
           Purnima, Aunsi and Ekadashi
         </span>
         <span className="inline-flex items-center gap-2">
-          <span aria-hidden className="tabular-nums underline decoration-2 underline-offset-4">
-            {numerals(dayToBs(today).day, script)}
-          </span>
+          <span aria-hidden className="size-3 rounded ring-2 ring-marigold" />
           Today
         </span>
       </p>
@@ -186,7 +249,7 @@ type DayCellProps = {
 function DayCell({ day, bs, tithi, selected, today, script }: DayCellProps) {
   const ad = utcDate(day);
   const holidays = nationalDaysOn(bs);
-  const isHoliday = holidays.length > 0 || weekday(day) === SATURDAY;
+  const saturday = weekday(day) === SATURDAY;
   const moonDay = MOON_DAYS.has(tithi);
   const adText =
     ad.getUTCDate() === 1 || bs.day === 1
@@ -210,61 +273,69 @@ function DayCell({ day, bs, tithi, selected, today, script }: DayCellProps) {
       tabIndex={selected ? 0 : -1}
       onClick={() => selectDay(day)}
       className={cn(
-        "relative flex h-[4.25rem] w-full flex-col px-1.5 py-1.5 text-left outline-offset-[-2px] transition-colors sm:h-28 sm:px-2.5 sm:py-2",
+        "relative flex h-16 w-full flex-col rounded-lg px-1.5 py-1.5 text-left transition-colors sm:h-[6.5rem] sm:rounded-xl sm:px-2.5 sm:py-2",
         selected
-          ? "bg-cobalt text-cobalt-ink"
+          ? "bg-primary text-primary-ink shadow-[0_6px_16px_-6px_var(--primary)]"
           : holidays.length > 0
-            ? "bg-holiday-soft hover:bg-cobalt-soft"
-            : "hover:bg-cobalt-soft",
+            ? "bg-holiday-soft hover:bg-holiday/15"
+            : saturday
+              ? "bg-weekend hover:bg-primary-soft"
+              : "hover:bg-primary-soft",
+        today && !selected && "ring-2 ring-marigold ring-inset",
       )}
     >
-      <span className="flex items-start justify-between gap-1">
+      <span className="flex items-baseline justify-between gap-1">
         <span
           lang={script === "devanagari" ? "ne" : undefined}
           className={cn(
-            "text-lg leading-none font-medium tabular-nums sm:text-2xl",
-            isHoliday && !selected && "text-holiday",
-            today && "underline decoration-2 underline-offset-4",
+            "text-lg leading-none font-semibold tabular-nums sm:text-2xl",
+            !selected && (holidays.length > 0 || saturday) && "text-holiday",
           )}
         >
           {numerals(bs.day, script)}
         </span>
-        {moonDay && (
-          <span aria-hidden className={cn("text-[0.625rem] leading-none", selected ? "text-cobalt-ink" : "text-brass")}>
-            ●
-          </span>
-        )}
+        {/* Beside the numeral on wider screens; tucked into the corner on phones. */}
+        <span
+          className={cn(
+            "text-xs tabular-nums max-sm:absolute max-sm:right-1.5 max-sm:bottom-1 max-sm:text-[0.6875rem]",
+            selected ? "text-primary-ink/85" : "text-ink-muted",
+          )}
+        >
+          {adText}
+        </span>
       </span>
 
       <span
         className={cn(
-          "mt-1.5 truncate text-xs max-sm:hidden",
-          selected ? "text-cobalt-ink/80" : moonDay ? "text-brass" : "text-ink-muted",
+          "mt-auto flex items-center gap-1.5 truncate text-xs sm:mt-2",
+          selected ? "text-primary-ink/85" : moonDay ? "font-medium text-marigold" : "text-ink-muted max-sm:hidden",
         )}
       >
-        {tithiName(tithi, "latin")}
+        {moonDay && (
+          <span
+            aria-hidden
+            className={cn("size-1.5 shrink-0 rounded-full", selected ? "bg-primary-ink" : "bg-marigold")}
+          />
+        )}
+        <span className="truncate max-sm:hidden">{tithiName(tithi, "latin")}</span>
       </span>
       {holidays.length > 0 && (
         <span
           className={cn(
             "mt-0.5 line-clamp-2 text-xs leading-snug font-medium max-sm:hidden",
-            selected ? "text-cobalt-ink" : "text-holiday",
+            selected ? "text-primary-ink" : "text-holiday",
           )}
         >
           {holidays.map((h) => h.name).join(", ")}
         </span>
       )}
-
-      <span className={cn("mt-auto self-end text-xs tabular-nums", selected ? "text-cobalt-ink/80" : "text-ink-muted")}>
-        {adText}
-      </span>
     </button>
   );
 }
 
-type MonthButtonProps = { label: string; disabled: boolean; onClick: () => void; children: React.ReactNode };
+type IconButtonProps = { label: string; disabled: boolean; onClick: () => void; children: React.ReactNode };
 
-function MonthButton({ label, disabled, onClick, children }: MonthButtonProps) {
+function IconButton({ label, disabled, onClick, children }: IconButtonProps) {
   return (
     <button
       type="button"
@@ -272,7 +343,7 @@ function MonthButton({ label, disabled, onClick, children }: MonthButtonProps) {
       title={label}
       disabled={disabled}
       onClick={onClick}
-      className="flex size-9 items-center justify-center rounded-md text-ink-muted transition-colors hover:bg-cobalt-soft hover:text-ink disabled:pointer-events-none disabled:opacity-40"
+      className="flex size-9 items-center justify-center text-ink-muted transition-colors hover:bg-primary-soft hover:text-primary disabled:pointer-events-none disabled:opacity-40"
     >
       {children}
     </button>

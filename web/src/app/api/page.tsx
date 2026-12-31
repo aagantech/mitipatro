@@ -67,7 +67,7 @@ $ mitipatro cal 2083 9`}</CodeBlock>
           <li>Responses are cached for 10 minutes. today.json is rebuilt every day just after midnight Nepal time.</li>
           <li>
             The panchang shown on this site is calculated in the browser and isn&apos;t part of the API yet.{" "}
-            <a href={`${REPO}/issues`} className="text-ink underline underline-offset-4 hover:text-cobalt">
+            <a href={`${REPO}/issues`} className="text-ink underline underline-offset-4 hover:text-primary">
               Ask for it
             </a>{" "}
             if you need it.
