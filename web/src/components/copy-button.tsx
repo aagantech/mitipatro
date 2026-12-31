@@ -1,26 +1,45 @@
 "use client";
 
 import { Check, Copy } from "lucide-react";
-import { useState } from "react";
-import { cn } from "cn";
+import { type ReactNode, useEffect, useState } from "react";
 import { copyText } from "@/lib/clipboard";
+import { cn } from "@/lib/utils";
 
-export function CopyButton({ text, label = "Copy", className }: { text: string; label?: string; className?: string }) {
-  const [done, setDone] = useState(false);
+type Props = {
+  text: string;
+  /** What gets copied, for screen readers and the tooltip: "Copy link". */
+  label: string;
+  children?: ReactNode;
+  className?: string;
+};
+
+export function CopyButton({ text, label, children, className }: Props) {
+  const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    if (!copied) return;
+    const timer = setTimeout(() => setCopied(false), 1600);
+    return () => clearTimeout(timer);
+  }, [copied]);
+
+  const Icon = copied ? Check : Copy;
   return (
     <button
       type="button"
-      aria-label={label}
       title={label}
-      onClick={async () => {
-        if (await copyText(text)) {
-          setDone(true);
-          setTimeout(() => setDone(false), 1500);
-        }
-      }}
-      className={cn("grid size-8 shrink-0 place-items-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground", className)}
+      aria-label={children ? undefined : label}
+      onClick={async () => setCopied(await copyText(text))}
+      className={cn(
+        "inline-flex items-center gap-1.5 rounded-md text-ink-muted transition-colors hover:text-ink",
+        children ? "px-2 py-1 text-sm" : "size-8 justify-center",
+        className,
+      )}
     >
-      {done ? <Check className="size-4 text-emerald-600" /> : <Copy className="size-4" />}
+      <Icon className={cn("size-4 shrink-0", copied && "text-cobalt")} aria-hidden />
+      {children}
+      <span role="status" className="sr-only">
+        {copied ? "Copied" : ""}
+      </span>
     </button>
   );
 }

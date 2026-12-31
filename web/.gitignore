@@ -40,4 +40,5 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# copied from node_modules by scripts/copy-worker.mjs
+# written by next dev for coding agents
+AGENTS.md
