@@ -3,8 +3,8 @@
 **मिति पात्रो**: Nepali (Bikram Sambat) dates for people and for code.
 
 - **Website:** [aagantech.github.io/mitipatro](https://aagantech.github.io/mitipatro/). Works on phones.
-  - [Converter](https://aagantech.github.io/mitipatro/): edit either date, or drag a slide rule that lines up the two calendars day by day.
-  - [Calendar](https://aagantech.github.io/mitipatro/calendar/): every BS month from 2000 to 2090, with public holidays in red and the tithi of each day.
+  - [Calendar](https://aagantech.github.io/mitipatro/): every BS month from 2000 to 2090, with public holidays in red and the tithi of each day.
+  - [Converter](https://aagantech.github.io/mitipatro/converter/): edit either date, or drag a slide rule that lines up the two calendars day by day.
   - [Panchang](https://aagantech.github.io/mitipatro/panchang/): tithi, nakshatra, yoga and karana with end times, sunrise and sunset, Rahu Kaal and other muhurtas for Kathmandu.
 - **Free API:** plain JSON with no key, no sign-up and no rate limit. CORS is open, so you can call it from any site or app.
 - **Python library and CLI:** `to_bs("2026-12-31")`, `mitipatro cal`.
