@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Mark } from "@/components/mark";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { TodayButton } from "@/components/today-button";
 import { cn } from "@/lib/utils";
 import { useLinkWithSelection } from "@/lib/selection";
@@ -22,7 +23,7 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-20 border-b border-rule bg-paper/90 backdrop-blur">
-      <div className="mx-auto flex h-14 max-w-6xl items-center gap-6 px-4 sm:px-6">
+      <div className="mx-auto flex h-14 max-w-[84rem] items-center gap-6 px-4 sm:px-6">
         <Link href={withSelection("/")} className="flex items-center gap-2.5 font-semibold tracking-tight">
           <Mark className="size-7" />
           mitipatro
@@ -42,8 +43,9 @@ export function SiteHeader() {
             </Link>
           ))}
         </nav>
-        <div className="ml-auto">
+        <div className="ml-auto flex items-center gap-2">
           <TodayButton />
+          <ThemeToggle />
         </div>
       </div>
       {/* On phones the pages sit in a scrolling row under the bar. */}

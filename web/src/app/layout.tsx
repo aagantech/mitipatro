@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Eczar, IBM_Plex_Mono, IBM_Plex_Sans, IBM_Plex_Sans_Devanagari } from "next/font/google";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { THEME_SCRIPT } from "@/lib/theme";
 import "./globals.css";
 
 const sans = IBM_Plex_Sans({ variable: "--font-plex-sans", subsets: ["latin"], weight: ["400", "500", "600"] });
@@ -27,8 +28,8 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f2f1ee" },
-    { media: "(prefers-color-scheme: dark)", color: "#161214" },
+    { media: "(prefers-color-scheme: light)", color: "#f6f3f1" },
+    { media: "(prefers-color-scheme: dark)", color: "#151312" },
   ],
 };
 
@@ -37,7 +38,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       className={`${sans.variable} ${devanagari.variable} ${display.variable} ${mono.variable} antialiased`}
+      suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body className="flex min-h-dvh flex-col font-sans">
         <a
           href="#content"
@@ -46,7 +51,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         <SiteHeader />
-        <main id="content" className="mx-auto w-full max-w-6xl flex-1 px-4 sm:px-6">
+        <main id="content" className="mx-auto w-full max-w-[84rem] flex-1 px-4 sm:px-6">
           {children}
         </main>
         <SiteFooter />

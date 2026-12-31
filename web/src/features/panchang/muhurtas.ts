@@ -20,8 +20,8 @@ export const MUHURTAS: readonly Muhurta[] = [
     short: "Brahma",
     note: "Before dawn; held best for prayer and study.",
     tone: "good",
-    colour: "bg-marigold",
-    ink: "text-paper",
+    colour: "bg-good",
+    ink: "text-white",
     range: (p) => p.brahmaMuhurta,
   },
   {
@@ -29,8 +29,8 @@ export const MUHURTAS: readonly Muhurta[] = [
     short: "Abhijit",
     note: "The eighth of fifteen parts of the day, around noon.",
     tone: "good",
-    colour: "bg-primary",
-    ink: "text-primary-ink",
+    colour: "bg-good",
+    ink: "text-white",
     range: (p) => p.abhijit,
   },
   {
@@ -39,7 +39,7 @@ export const MUHURTAS: readonly Muhurta[] = [
     note: "Avoided for starting anything new.",
     tone: "avoid",
     colour: "bg-holiday",
-    ink: "text-paper",
+    ink: "text-white",
     range: (p) => p.rahuKaal,
   },
   {

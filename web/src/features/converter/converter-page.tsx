@@ -21,7 +21,6 @@ export function ConverterPage() {
   return (
     <>
       <div className="overflow-hidden rounded-xl border border-rule bg-surface">
-        <div aria-hidden className="dhaka" />
         <div className="p-5 sm:p-7">
           <Converter day={day} />
         </div>

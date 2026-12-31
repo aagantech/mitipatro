@@ -1,7 +1,7 @@
 "use client";
 
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { useMemo, useSyncExternalStore } from "react";
+import { useMemo } from "react";
 import {
   type DayNumber,
   FIRST_DAY,
@@ -20,34 +20,27 @@ import { duration, nepalTime } from "@/lib/time";
 import { DayTimeline } from "./day-timeline";
 import { LIMBS, periodName, periodsOf } from "./limbs";
 import { MUHURTAS } from "./muhurtas";
+import { useNow } from "@/hooks/use-now";
 import { cn } from "@/lib/utils";
-
-// The clock, once a minute, for the "now" line on today's timeline.
-function subscribeMinute(onChange: () => void) {
-  const timer = setInterval(onChange, 60_000);
-  return () => clearInterval(timer);
-}
-const currentMinute = () => Math.floor(Date.now() / 60_000) * 60_000;
 
 /** The five limbs of the day's panchang and its muhurtas, worked out for Kathmandu. */
 export function PanchangView({ day, today }: { day: DayNumber; today: DayNumber }) {
   const p = useMemo(() => panchang(day), [day]);
-  const now = useSyncExternalStore(subscribeMinute, currentMinute, () => 0);
+  const now = useNow() ?? 0;
   const bs = dayToBs(day);
   const holidays = nationalDaysOn(bs);
 
   return (
     <div>
-      <div className="overflow-hidden rounded-xl border border-rule bg-surface">
-        <div aria-hidden className="dhaka" />
+      <div className="overflow-hidden rounded-2xl border border-rule bg-night text-night-ink">
         <div className="flex flex-wrap items-end justify-between gap-4 p-5 sm:p-7">
           <div>
-            <p lang="ne" className="font-display text-3xl leading-tight font-semibold sm:text-4xl">
+            <p lang="ne" className="font-display text-3xl leading-tight font-semibold text-night-accent sm:text-4xl">
               {formatBs(bs, "devanagari")}
             </p>
             <p className="mt-1 text-lg">
               {formatBs(bs)}
-              <span className="text-ink-muted">, {formatAd(day, { withWeekday: false })}</span>
+              <span className="text-night-ink/70">, {formatAd(day, { withWeekday: false })}</span>
             </p>
             {holidays.length > 0 && (
               <p className="mt-3 inline-flex rounded-md bg-holiday px-2.5 py-1 text-sm font-medium text-white">
@@ -71,7 +64,7 @@ export function PanchangView({ day, today }: { day: DayNumber; today: DayNumber 
                   const next = dayFromIso(e.target.value);
                   if (inRange(next)) selectDay(next);
                 }}
-                className="h-9 rounded-lg border border-rule bg-surface px-2.5 tabular-nums"
+                className="h-9 rounded-lg border border-night-ink/20 bg-night-ink/5 px-2.5 text-night-ink tabular-nums"
               />
             </label>
             <StepButton label="Next day" disabled={day >= LAST_DAY} onClick={() => selectDay(day + 1)}>
@@ -200,7 +193,7 @@ function StepButton({ label, disabled, onClick, children }: StepButtonProps) {
       title={label}
       disabled={disabled}
       onClick={onClick}
-      className="flex size-9 items-center justify-center rounded-lg border border-rule text-ink-muted transition-colors hover:bg-primary-soft hover:text-ink disabled:pointer-events-none disabled:opacity-40"
+      className="flex size-9 items-center justify-center rounded-lg border border-night-ink/20 text-night-ink transition-colors hover:bg-night-ink/10 disabled:pointer-events-none disabled:opacity-40"
     >
       {children}
     </button>
